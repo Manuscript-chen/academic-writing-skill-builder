@@ -1,43 +1,39 @@
 # academic-writing-skill-builder
 
-一套跨体裁、跨学科的通用 Agent Skill，用于指导 AI 代理从任意一批格式约束型优秀学术范文（期刊论文、综述论文、学位论文、基金与大创申报书、课题论证活页、开题报告、实验报告或技术白皮书）出发，通过逐板块细致观察、作用域分离设计、防上下文污染自检及隔离重建对比测试，构建稳定可用的写作、配图与表格规范类 Agent Skill。
+一套通用的写作规范构建指南（Agent Skill），用来教 AI 代理像人一样学习写一类文章：先认真观察多篇优秀范文，自己总结写作和画图的规律，把这些经验整理成一套专属的写作 Skill，再通过独立写稿测试和严格挑错持续改进。
 
-## 核心特性
+它适用于任意有明确格式要求的学术或技术文体，包括期刊论文、综述论文、学位论文、课题与基金申报书、论证活页、开题报告、实验报告和技术白皮书。
 
-1. **五阶段端到端构建闭环**：样本整理与独立测试集预留 → 单板块四维文本与图表逆向细拆 → 全局与板块作用域分离及宽严分层设计 → Skill 自身语言防污染自检 → 逆向原始事实包提取、单次隔离重建与防同模型自我偏爱的直接对比迭代。
-2. **严谨的配图与文图互译观察框架**：
-   - 无方位词纯逻辑文本反向校验、单框字数硬边界与“长文拆链”策略；
-   - 五个非颜色视觉区分维度与黑白去色并排检验，杜绝以换色冒充风格差异；
-   - “两类加深、两类变浅”箭头深浅分级、粗直箭头找中心与四周禁粗黑边；
-   - “结构参考 + 图像参考”双轨前置检索、分类呈送用户选定后再动笔、成品图与参考模板全 WPS 可拆卸交付，以及每次生图同步产出配套文字。
-3. **学术表格六维逆向观察清单**：系统覆盖用表边界、行列结构与列宽重心、表内压缩与小数位统一、三线表版式、表后只提炼规律不逐格念数及自动化脚本审计。
-4. **防 Skill 越改越臃肿与防同模型偏见**：提供不同模型交叉评审、隐去来源与顺序对调、客观脚本核对优先、严苛挑刺与人类三点抽检，并按“删减冲突 → 合并精简 → 改写旧条款 → 仅必要时新增”精简迭代。
+## 它能做到什么
+
+1. **分清“建 Skill”和“写文章”两个阶段，关键节点强制停下来问人**：把工作分成“构建 Skill 的五个阶段”和“日后用 Skill 写稿的执行流程”。所有观察笔记和核查记录只放在三个固定位置；尤其在画图前，强制要求先生成三份可供直接查看的文档（结构参考选型文档、图像参考选型文档、每张图的纯逻辑文本及文字逻辑转空间逻辑对照表）并立刻结束本回合等待用户确认，绝不允许代理擅自替用户选图开画。
+2. **既传授思考方法、又守住通用底线，不替不同文体定套路**：在 [00-metacognitive-questions.md](./references/00-metacognitive-questions.md) 里，清楚分开了哪些思考必须教给子 Skill（如写前校准理解、论证时该省略什么、怎么围绕研究对象构思配图、用常识核对逻辑），哪些只留在母体（如统计范文板块、拆分 Skill 目录、做隔离测试）；在 [03-skill-architecture-and-purity.md](./references/03-skill-architecture-and-purity.md) 里列出 17 条每条只管一件事的通用底线，同时规定章节名、字数限制、引用格式、配图比例这 4 类文体专属习惯必须靠现场观察范文决定。
+3. **每条要求都说清具体做法，照着就能学会、没有歧义**：怎么判断一项规律是硬性要求还是常见参考范围、怎么把逻辑排成清晰的平面图、同一篇文稿如何兼顾画法统一与结构不重复、什么才算真正能拆开修改的配图源文件、怎么做好学术表格、怎么给审稿问题分高、中、低等级，以及怎么防止测试时代理偷看原范文，都写出了可以直接照做的标准。
+4. **自带一键检查脚本，无需安装第三方库**：运行 [audit_skill_purity.py](./scripts/audit_skill_purity.py) 即可自动检查一个 Skill 目录里的全部 Markdown 文档、排版模板（如 `.tex`、`.cls`、`.sty`、`.typ`）和 Python 脚本，排查里面有没有不小心留下的具体年份、个人电脑路径、失效链接、不规范的中文标点与空洞套话、脚本语法错误，或者偷偷放宽检查标准的代码；如果子 Skill 也自带了同类检查脚本，还会顺带确认它没有删减检查项目。
+5. **真刊美编级选样与“双门自审”配图心法**：在 [02-diagram-reverse-engineering.md](./references/02-diagram-reverse-engineering.md) 中系统沉淀了 1:1 真实印幅物理尺度、平滑轮廓字族、黑白灰度双编码、符号能指真值核查、全源码字符串清查，以及“第一门 25% 缩略图远观美感一票否决 + 第二门科学严谨硬审”双门自查机制，帮助子 Skill 区分普通作者拼盘图与顶刊专职美编精品，做出真正通透耐看的正式白底学术配图。
 
 ## 目录结构
 
 ```text
 academic-writing-skill-builder/
-├── SKILL.md                                         # 技能主入口与五阶段总流程
-└── references/
-    ├── 01-sample-triage-and-block-dissection.md     # 样本整理、主次确认与单板块四维细拆
-    ├── 02-diagram-reverse-engineering.md            # 配图逆向观察、双轨参考、可拆卸交付与表格六维清单
-    ├── 03-skill-architecture-and-purity.md          # 作用域分离、宽严分层约束与防上下文污染规范
-    └── 04-blind-reconstruction-testing.md           # 逆向事实提取、隔离重建与对比归因调试闭环
+├── SKILL.md                                         # 总入口：记录位置、停顿节点与五阶段工作流
+├── references/
+│   ├── 00-metacognitive-questions.md                # 33 个思考问题（区分“教给子 Skill”与“母体独留”）
+│   ├── 01-sample-triage-and-block-dissection.md     # 样本分组、无目录统计板块、三档规则判断与文本观察
+│   ├── 02-diagram-reverse-engineering.md            # 范图与表格观察方法 + 写稿时的配图和可编辑文件标准
+│   ├── 03-skill-architecture-and-purity.md          # 子 Skill 目录、17 条通用底线、4 类文体项与防污染检查
+│   └── 04-blind-reconstruction-testing.md           # 造错测脚本、隔离写稿、审稿分级、重画复核与诚实记录
+└── scripts/
+    └── audit_skill_purity.py                        # 一键检查文档、模板和脚本规范的工具
 ```
 
-## 安装与使用
+## 使用方式
 
-将本仓库克隆或复制到支持 Agent Skills 的工作区或全局技能目录中：
+将本目录放入支持 Agent Skills 的技能目录中，把目标文体的优秀范文交给代理，让它按照 `academic-writing-skill-builder` 的五个阶段逐板块观察、构建、验证并交付专属写作与制图 Skill。运行规范检查的命令如下：
 
 ```bash
-git clone https://github.com/Manuscript-chen/academic-writing-skill-builder.git .agents/skills/academic-writing-skill-builder
+python scripts/audit_skill_purity.py <target-skill-dir>
 ```
-
-随后在对话中提供目标体裁的优秀参考范文，指示代理按照 `academic-writing-skill-builder` 流程逐板块拆解并构建专属写作与制图 Skill。
-
-## 配套实例 Skill
-
-- [dachuang-proposal-writer](https://github.com/Manuscript-chen/dachuang-proposal-writer)：基于本方法论构建的中文大创、科研基金申报书与课题论证活页写作、制图及自动审计实例 Skill。
 
 ## License
 
