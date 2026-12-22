@@ -65,6 +65,7 @@ ZH_BANNED_TERMS = (
     "套壳模板", "套壳图", "落盘", "防假机制", "口袋必问",
     "留证", "反审", "缺件", "元级", "图型", "建档", "归口",
     "反测", "盲视", "真隔离", "纯度强度", "留痕", "单归", "扫读标识",
+    "兜底", "底座", "基座", "护栏", "打造", "落地",
 )
 
 RE_YEAR = re.compile(r"(?<!\d)20[1-3]\d(?!\d)")
@@ -210,6 +211,14 @@ def audit_skill(root: pathlib.Path, lang: str = "auto") -> Tuple[List[str], List
                     errors.append(f"[HALF_PUNCT] {rel}:{idx} -> {stripped}")
                 if RE_HALF_PAREN.search(prose):
                     errors.append(f"[HALF_PAREN] {rel}:{idx} -> {stripped}")
+                if (
+                    not year_exempt
+                    and not stripped.startswith("|")
+                    and len(prose.strip()) > 450
+                ):
+                    warnings.append(
+                        f"[LONG_BULLET] {rel}:{idx} ({len(prose.strip())} chars > 450) -> consider splitting for clarity"
+                    )
 
     # 2. Audit ALL template/style files (never skipped)
     for tpl in tpl_files:

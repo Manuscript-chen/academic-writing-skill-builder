@@ -10,7 +10,7 @@
 2. **既传授思考方法、又守住通用底线，不替不同文体定套路**：在 [00-metacognitive-questions.md](./references/00-metacognitive-questions.md) 里，清楚分开了哪些思考必须教给子 Skill（如写前校准理解、论证时该省略什么、怎么围绕研究对象构思配图、用常识核对逻辑），哪些只留在母体（如统计范文板块、拆分 Skill 目录、做隔离测试）；在 [03-skill-architecture-and-purity.md](./references/03-skill-architecture-and-purity.md) 里列出 17 条每条只管一件事的通用底线，同时规定章节名、字数限制、引用格式、配图比例这 4 类文体专属习惯必须靠现场观察范文决定。
 3. **每条要求都说清具体做法，照着就能学会、没有歧义**：怎么判断一项规律是硬性要求还是常见参考范围、怎么把逻辑排成清晰的平面图、同一篇文稿如何兼顾画法统一与结构不重复、什么才算真正能拆开修改的配图源文件、怎么做好学术表格、怎么给审稿问题分高、中、低等级，以及怎么防止测试时代理偷看原范文，都写出了可以直接照做的标准。
 4. **自带一键检查脚本，无需安装第三方库**：运行 [audit_skill_purity.py](./scripts/audit_skill_purity.py) 即可自动检查一个 Skill 目录里的全部 Markdown 文档、排版模板（如 `.tex`、`.cls`、`.sty`、`.typ`）和 Python 脚本，排查里面有没有不小心留下的具体年份、个人电脑路径、失效链接、不规范的中文标点与空洞套话、脚本语法错误，或者偷偷放宽检查标准的代码；如果子 Skill 也自带了同类检查脚本，还会顺带确认它没有删减检查项目。
-5. **真刊美编级选样与“双门自审”配图心法**：在 [02-diagram-reverse-engineering.md](./references/02-diagram-reverse-engineering.md) 中系统沉淀了 1:1 真实印幅物理尺度、平滑轮廓字族、黑白灰度双编码、符号能指真值核查、全源码字符串清查，以及“第一门 25% 缩略图远观美感一票否决 + 第二门科学严谨硬审”双门自查机制，帮助子 Skill 区分普通作者拼盘图与顶刊专职美编精品，做出真正通透耐看的正式白底学术配图。
+5. **真刊美编级选样与“双门审图”配图心法**：在 [02-diagram-reverse-engineering.md](./references/02-diagram-reverse-engineering.md) 与 [04-blind-reconstruction-testing.md](./references/04-blind-reconstruction-testing.md) 中系统沉淀了六项跨文体配图底层公理（选样识货、媒介诚实、1:1 目标栏宽尺度、大造型配充裕留白、符号能指真值、黑白双编码与全源码字符串清查），并确立“第一门 25% 缩略图远观美感一票否决 + 第二门科学严谨硬审”的双门独立审图流程。
 
 ## 目录结构
 
@@ -18,7 +18,7 @@
 academic-writing-skill-builder/
 ├── SKILL.md                                         # 总入口：记录位置、停顿节点与五阶段工作流
 ├── references/
-│   ├── 00-metacognitive-questions.md                # 33 个思考问题（区分“教给子 Skill”与“母体独留”）
+│   ├── 00-metacognitive-questions.md                # 37 个思考问题（区分“教给子 Skill”与“母体独留”）
 │   ├── 01-sample-triage-and-block-dissection.md     # 样本分组、无目录统计板块、三档规则判断与文本观察
 │   ├── 02-diagram-reverse-engineering.md            # 范图与表格观察方法 + 写稿时的配图和可编辑文件标准
 │   ├── 03-skill-architecture-and-purity.md          # 子 Skill 目录、17 条通用底线、4 类文体项与防污染检查

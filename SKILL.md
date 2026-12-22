@@ -28,7 +28,7 @@ description: >-
 ## 文档索引（按阶段按需读取）
 
 每条核心概念和标准只在对应的文档里完整说明一次，其余地方只做指引，不反复复制：
-- **思考问题清单（两部共 33 问：分清哪些教给子 Skill、哪些只留母体）**：[00-metacognitive-questions.md](./references/00-metacognitive-questions.md)
+- **思考问题清单（两部共 37 问：分清哪些教给子 Skill、哪些只留母体）**：[00-metacognitive-questions.md](./references/00-metacognitive-questions.md)
 - **阶段一与二：样本分组、无目录统计板块、三档规则判断与深层文本观察**：[01-sample-triage-and-block-dissection.md](./references/01-sample-triage-and-block-dissection.md)
 - **阶段二（范图观察与表格六要点）以及写稿时的配图与可编辑文件标准**：[02-diagram-reverse-engineering.md](./references/02-diagram-reverse-engineering.md)
 - **阶段三与四：子 Skill 目录结构、17 条通用底线、4 类文体项与防污染检查**：[03-skill-architecture-and-purity.md](./references/03-skill-architecture-and-purity.md)
@@ -79,6 +79,6 @@ description: >-
 ### 阶段五：造错测脚本、隔离盲测、独立审稿返工与诚实记录
 阅读 [04-blind-reconstruction-testing.md](./references/04-blind-reconstruction-testing.md)：
 1. 先故意构造违规和试图绕过检查的最小测试样例，验证全部检查脚本都能直接报错拦住；有任何一项没拦住，先修脚本重测。
-2. 按“提炼角色整理事实包 → 写作角色在完全独立的新会话或新子代理里无暗示重写 → 独立审稿角色（条件允许时换不同模型）按高、中、低三级标准找错并分四步审图 → 人工抽检”完成检验。
+2. 按“提炼角色整理事实包 → 写作角色在完全独立的新会话或新子代理里无暗示重写 → 独立审稿角色（条件允许时换不同模型）按高、中、低三级标准找错并执行双门审图 → 人工抽检”完成检验。
 3. 只要查出高级别问题，就必须先改规则和脚本，再切实重画问题配图或重写问题章节，重新交由独立审稿复核，直到高级别问题清零；在 `references/validation-record.md` 第三节分两栏如实记下自动脚本结果与独立审稿找出的全部问题，直到跨领域新样本稳定达标。
 - **本阶段完成标准**：造错测试全拦住、高级别问题经返工复核清零、跨领域新样本独立复核达标，三处固定记录文件完整真实。
